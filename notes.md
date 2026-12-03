@@ -1,0 +1,1 @@
+Some detailed notes about project
