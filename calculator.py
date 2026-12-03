@@ -3,7 +3,7 @@ def add(a: float, b: float) -> float:
 
 def divide(a: float, b: float) -> float:
     if b == 0:
-        raise ValueError("division by zero is not allowed")
+        raise ValueError("division by zero")
     return a / b
 
 def power(a: float, b: float) -> float:
