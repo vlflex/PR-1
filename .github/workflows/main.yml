@@ -82,10 +82,12 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install Pytest
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest
+          python -m pip install -r requirements-dev.txt
       - name: Run integration test
         run: python -m pytest -v -m integration
 
@@ -101,7 +103,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile Python sources
-        run: python -m compileall -q calculator.py main.py stats.py text_utils.py tests
+        run: python -m compileall -q calculator.py main.py stats.py text_utils.py user_api tests
       - name: Smoke test application
         run: python main.py
       - name: Create source archive
@@ -109,7 +111,7 @@ jobs:
           mkdir -p dist
           tar -czf dist/pr-1-source.tar.gz \
             README.md main.py calculator.py stats.py text_utils.py \
-            tests docs templates pyproject.toml requirements-dev.txt
+            user_api tests docs templates pyproject.toml requirements-dev.txt
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
