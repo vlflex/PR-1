@@ -101,51 +101,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile Python sources
-        run: |
-          python -m compileall -q calculator.py main.py stats.py text_utils.py tests
-          if [ -d user_api ]; then python -m compileall -q user_api; fi
+        run: python -m compileall -q calculator.py main.py stats.py text_utils.py tests
       - name: Smoke test application
         run: python main.py
       - name: Create source archive
         run: |
           mkdir -p dist
-          if [ -d user_api ]; then
-            tar -czf dist/pr-1-source.tar.gz \
-              README.md main.py calculator.py stats.py text_utils.py \
-              tests docs templates user_api pyproject.toml requirements-dev.txt
-          else
-            tar -czf dist/pr-1-source.tar.gz \
-              README.md main.py calculator.py stats.py text_utils.py \
-              tests docs templates pyproject.toml requirements-dev.txt
-          fi
+          tar -czf dist/pr-1-source.tar.gz \
+            README.md main.py calculator.py stats.py text_utils.py \
+            tests docs templates pyproject.toml requirements-dev.txt
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
           name: pr-1-source
           path: dist/pr-1-source.tar.gz
-          if-no-files-found: error
-          retention-days: 14
-
-  generate-docs:
-    name: Generate project documentation
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: Install pdoc
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install "pdoc>=16,<17"
-      - name: Generate HTML documentation
-        run: pdoc ./calculator.py ./stats.py ./text_utils.py -o ./docs/site
-      - name: Upload documentation artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: project-documentation
-          path: docs/site/
           if-no-files-found: error
           retention-days: 14

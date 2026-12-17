@@ -12,9 +12,6 @@ GitHub Actions автоматически проверяет проект при
 2. **Unit tests + coverage** — модульные тесты и покрытие модулей `calculator.py`, `stats.py`, `text_utils.py`; отчёты `junit.xml` и `coverage.xml` сохраняются как артефакт `test-reports`.
 3. **Integration test: main.py** — запуск `main.py` отдельным процессом и проверка результата совместной работы модулей.
 4. **Build application archive** — компиляция Python-файлов, smoke-test и архив `pr-1-source.tar.gz`.
-5. **Generate project documentation** — генерация HTML-документации модулей `calculator`, `stats`, `text_utils` при помощи `pdoc`; HTML сохраняется как артефакт `project-documentation`.
-
-Генерация документации выполняется независимо от сборки: при неуспешном тесте отчёт о документации всё равно может быть получен. Артефакт HTML не коммитится обратно в репозиторий, чтобы не создавать циклические запуски CI.
 
 ## Локальный запуск
 
@@ -31,5 +28,3 @@ python -m pytest -v -m "not integration" --cov=calculator --cov=stats --cov=text
 python -m pytest -v -m integration
 python -m compileall -q calculator.py main.py stats.py text_utils.py tests
 python main.py
-python -m pip install "pdoc>=16,<17"
-pdoc ./calculator.py ./stats.py ./text_utils.py -o ./docs/site
