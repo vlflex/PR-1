@@ -11,7 +11,8 @@ GitHub Actions автоматически проверяет проект при
 1. **Ruff (lint)** — проверка синтаксических ошибок, неиспользуемых импортов и порядка импортов.
 2. **Unit tests + coverage** — модульные тесты и покрытие модулей `calculator.py`, `stats.py`, `text_utils.py`; отчёты `junit.xml` и `coverage.xml` сохраняются как артефакт `test-reports`.
 3. **Integration test: main.py** — запуск `main.py` отдельным процессом и проверка результата совместной работы модулей.
-4. **Build application archive** — компиляция Python-файлов, smoke-test и архив `pr-1-source.tar.gz`.
+4. **Generate project documentation** — генерация HTML-документации через `pdoc` для `calculator.py`, `stats.py`, `text_utils.py`; результат сохраняется как артефакт `project-documentation`.
+5. **Build application archive** — компиляция Python-файлов, smoke-test и архив `pr-1-source.tar.gz`.
 
 ## Локальный запуск
 
@@ -28,3 +29,5 @@ python -m pytest -v -m "not integration" --cov=calculator --cov=stats --cov=text
 python -m pytest -v -m integration
 python -m compileall -q calculator.py main.py stats.py text_utils.py tests
 python main.py
+python -m pip install "pdoc>=16,<17"
+pdoc -o docs/site calculator.py stats.py text_utils.py

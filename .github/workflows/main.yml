@@ -91,6 +91,32 @@ jobs:
       - name: Run integration test
         run: python -m pytest -v -m integration
 
+  documentation:
+    name: Generate project documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install pdoc
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "pdoc>=16,<17"
+      - name: Generate HTML documentation
+        run: pdoc -o docs/site calculator.py stats.py text_utils.py
+      - name: Upload documentation
+        uses: actions/upload-artifact@v7
+        with:
+          name: project-documentation
+          path: docs/site/
+          if-no-files-found: error
+          retention-days: 7
+
   build:
     name: Build application archive
     needs: [lint, unit-tests, integration-tests]
