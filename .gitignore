@@ -1,0 +1,20 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Coverage and test reports
+.coverage
+coverage.xml
+htmlcov/
+reports/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build artifacts
+dist/
+*.tar.gz
+make_dump.py
